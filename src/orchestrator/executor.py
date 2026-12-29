@@ -53,11 +53,11 @@ class TaskExecutor:
                 dependency_outputs=dependency_outputs,
             )
 
-            # KEEP: Apply one deadline across all attempts
+            # Apply one deadline across all attempts
             # and retry delays rather than resetting it per attempt.
             async with asyncio.timeout(self._settings.task_timeout_seconds):
                 while True:
-                    # KEEP: Reserve budget before every attempt,
+                    # Reserve budget before every attempt,
                     # including retries.
                     if budget is not None:
                         budget.reserve_call()

@@ -25,7 +25,7 @@ class ExecutionResult(BaseModel):
 
     final_output: str | None = Field(default=None, max_length=100_000)
 
-    # KEEP: Allow 100 planned tasks, five revisions and six evaluations.
+    # Allow 100 planned tasks, five revisions and six evaluations.
     task_results: tuple[TaskResult, ...] = Field(
         default=(),
         max_length=111,

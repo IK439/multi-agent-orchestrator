@@ -44,7 +44,7 @@ class OrchestrationEngine:
         final_output: str | None = None
         status = ExecutionStatus.FAILED
 
-        # KEEP: Establish the budget before routing so all
+        # Establish the budget before routing so all
         # stages share the same execution-specific allowance.
         with track_execution(self._settings) as budget:
             try:
